@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+    /* Disable smooth scrolling for users who prefer reduced motion */
+    scroll-behavior: smooth;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  
+  body {
+    /* Improved font stack with better fallbacks */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    @apply text-secondary-800 antialiased leading-relaxed;
+    background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    @apply font-semibold text-secondary-900 leading-tight;
+    /* Better text rendering */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1 { @apply text-4xl lg:text-5xl; }
+  h2 { @apply text-3xl lg:text-4xl; }
+  h3 { @apply text-2xl lg:text-3xl; }
+  h4 { @apply text-xl lg:text-2xl; }
+  h5 { @apply text-lg lg:text-xl; }
+  h6 { @apply text-base lg:text-lg; }
+  
+  p {
+    @apply text-secondary-600 leading-relaxed;
+  }
+  
+  a {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  
+  button {
+    @apply transition-all duration-200 ease-in-out;
+    /* Ensure buttons are accessible */
+    cursor: pointer;
+  }
+  
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  
+  input, textarea {
+    @apply transition-all duration-200 ease-in-out;
+  }
+  
+  /* Better focus styles for accessibility */
+  *:focus {
+    outline: none;
+  }
+  
+  *:focus-visible {
+    outline: 2px solid #d40057;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  
+  /* Custom scrollbar with better contrast */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary-100;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary-300 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-600;
+  }
+  
+  /* Improve text selection */
+  ::selection {
+    background-color: rgba(212, 0, 87, 0.2);
+    color: inherit;
+  }
+}
+
+@layer components {
+  /* Button Components */
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-xl shadow-medium hover:shadow-large hover:from-primary-700 hover:to-primary-800 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 bg-white text-primary-600 font-semibold rounded-xl border-2 border-primary-200 shadow-soft hover:bg-primary-50 hover:border-primary-300 hover:shadow-medium transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200;
+  }
+  
+  .btn-ghost {
+    @apply px-6 py-3 text-primary-600 font-semibold rounded-xl hover:bg-primary-50 hover:text-primary-700 transition-all duration-200;
+  }
+  
+  /* Card Components */
+  .card-base {
+    @apply bg-white rounded-2xl shadow-soft hover:shadow-large transition-all duration-300;
+  }
+  
+  .card-interactive {
+    @apply card-base transform hover:-translate-y-2 hover:shadow-glow cursor-pointer p-6;
+  }
+  
+  /* Input Components */
+  .input-base {
+    @apply w-full px-4 py-3 border border-secondary-200 rounded-xl bg-white text-secondary-800 placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+  
+  .input-error {
+    @apply border-red-300 focus:ring-red-500 bg-red-50;
+  }
+  
+  /* Layout Components */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-padding {
+    @apply py-16 lg:py-24;
+  }
+  
+  /* Text Components */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent;
+  }
+  
+  .text-heading {
+    @apply text-4xl lg:text-5xl font-bold text-secondary-900 leading-tight;
+  }
+  
+  .text-subheading {
+    @apply text-xl lg:text-2xl text-secondary-600 leading-relaxed;
+  }
+  
+  /* Animation Classes */
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-8 transition-all duration-700;
+  }
+  
+  .animate-on-scroll.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  /* Glassmorphism Effect */
+  .glass-effect {
+    @apply backdrop-blur-lg bg-white/70 border border-white/20 shadow-large;
+  }
+  
+  /* Gradient Backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, #d40057 0%, #b8004a 100%);
+  }
+  
+  .gradient-secondary {
+    background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  }
+  
+  /* Navigation active state */
+  .nav-link-active {
+    @apply text-primary-600 font-semibold relative;
+  }
+  
+  .nav-link-active::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-full h-0.5 bg-primary-600 rounded-full;
+  }
+}
+
+@layer utilities {
+  /* Custom utilities */
+  .text-balance {
+    /* Fallback for browsers that don't support text-wrap */
+    word-wrap: break-word;
+    hyphens: auto;
+    /* Modern browsers */
+    text-wrap: balance;
+  }
+  
+  .mask-fade {
+    /* Fallback for browsers without mask support */
+    background: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+    /* Modern browsers with mask support */
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  }
+  
+  /* Accessibility improvements */
+  .focus-visible-only {
+    outline: none;
+  }
+  
+  .focus-visible-only:focus-visible {
+    outline: 2px solid #d40057;
+    outline-offset: 2px;
+  }
+  
+  /* Reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-on-scroll,
+    .btn-primary,
+    .btn-secondary,
+    .card-interactive,
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
